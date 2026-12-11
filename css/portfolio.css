@@ -266,6 +266,14 @@
     margin-bottom: 0;
 }
 
+.timeline-note {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
 .timeline-content a {
     color: #ff9a40;
     font-weight: 600;

@@ -7,30 +7,25 @@ const translations = {
         
         // Hero Section
         'hero.title': 'Xinxin Liu',
-        'hero.subtitle': 'Ingeniero de Software | Development Team Leader',
+        'hero.subtitle': 'Ingeniero de Software Senior | Team Leader',
         
         // About Section
         'about.title': 'Sobre Mí',
-        'about.content': 'Ingeniero de software y Development Team Leader con experiencia en sistemas distribuidos, aplicaciones cloud, desarrollo asistido por IA y colaboración multifuncional. Capacidad demostrada para aprender rápido, resolver retos técnicos complejos y entregar software de alta calidad en entornos Agile.',
+        'about.content': 'Ingeniero de software senior y Team Leader en Ericsson en packet core LTE/5G (UPF). Lidero planificación, alineación con stakeholders y desbloqueo del equipo, manteniendo hands-on en C en features, revisiones y mentoring. Enfoque en predictibilidad de entrega y mejora continua, con colaboración distribuida entre Europa y China.',
         
         // Experience Section
         'experience.title': 'Experiencia',
-        'experience.teamlead.title': 'Development Team Leader',
-        'experience.teamlead.company': 'Ericsson Spain SA. | Madrid',
-        'experience.teamlead.date': 'Mayo 2026 - Presente',
-        'experience.teamlead.task1': 'Lidero un equipo de ingeniería multifuncional que desarrolla el producto 5G Core de Ericsson',
-        'experience.teamlead.task2': 'Coordino stakeholders, prioridades de entrega y decisiones técnicas',
-        'experience.teamlead.task3': 'Impulso la ejecución Agile, el desarrollo del equipo y las mejoras de proceso',
-        'experience.teamlead.task4': 'Gestiono riesgos, planificación de recursos y compromisos de entrega',
-
-        'experience.ericsson.title': 'Ingeniero de Desarrollo de Software',
+        'experience.ericsson.title': 'Ingeniero de Software Senior / Team Leader',
         'experience.ericsson.company': 'Ericsson Spain SA. | Madrid',
         'experience.ericsson.date': 'Julio 2021 - Presente',
-        'experience.ericsson.task1': 'Desarrollo sistemas de red distribuidos a gran escala con C++, Python y Linux',
-        'experience.ericsson.task2': 'Diseño, implemento, pruebo y mantengo funcionalidades de productos LTE y 5G Core',
-        'experience.ericsson.task3': 'Construyo herramientas de automatización y mejoro flujos de CI/CD y testing',
-        'experience.ericsson.task4': 'Refactoreo código legacy, mejoro mantenibilidad y resuelvo incidencias complejas en producción',
-        'experience.ericsson.task5': 'Colaboro con equipos distribuidos en Europa y China',
+        'experience.ericsson.note': 'Team Leader desde mayo 2026 (antes Software Development Engineer). LTE EPC y 5G UPF, microservicios cloud-native en C.',
+        'experience.ericsson.task1': 'Ownership end-to-end de features UPF en C (diseño, implementación, docs, tests); automatización Shell/Python y mejoras de CI/CD',
+        'experience.ericsson.task2': 'Como Team Leader: planificación Gantt, alineación con stakeholders y desbloqueo de la entrega; priorizo mejoras junto a las features',
+        'experience.ericsson.task3': 'Code reviews y mentoring; colaboro con equipos distribuidos en Europa y China',
+        'experience.ericsson.task4': 'Mejoré el cumplimiento de fecha de features de ~21 días de retraso vs compromiso a ~2 días de antelación',
+        'experience.ericsson.task5': 'Reduje el backlog de mejoras ~75% en medio año, manteniendo el flujo de features',
+        'experience.ericsson.task6': 'Subí la cobertura de un submódulo de DPI (Deep Packet Inspection) a ≥80%; mejoré la precisión del framework de tests ~40% y estabilicé ~20% de tests flaky',
+        'experience.ericsson.task7': 'Aporté ~25% del refactor L2TP del 5G PCG (compile ~2× vs EPC); eliminé 1000+ avisos clang-tidy; resolví incidencias complejas de producción y cliente',
         
         'experience.freelance.title': 'Desarrollador Full-stack',
         'experience.freelance.company': 'Autónomo',
@@ -38,9 +33,6 @@ const translations = {
         'experience.freelance.task1': 'Desarrollo aplicaciones web con React, Django y PostgreSQL desplegadas en Google Cloud',
         'experience.freelance.task2': 'Integro APIs de terceros, servicios de pago y proveedores logísticos',
         'experience.freelance.task3': 'Uso LLMs, agentes de IA y flujos MCP para acelerar el desarrollo y automatizar procesos de negocio',
-        'experience.freelance.task4': '<strong><a href="https://xmexpress.es" target="_blank" rel="noopener noreferrer">xmexpress.es</a>:</strong> Sistema de gestión empresarial para logística — React, Django REST Framework, PostgreSQL, Google Cloud',
-        'experience.freelance.task5': '<strong><a href="https://colegiobase.cn" target="_blank" rel="noopener noreferrer">colegiobase.cn</a>:</strong> Sitio web de marketing en chino para Base International School (Madrid)',
-        'experience.freelance.task6': '<strong><a href="https://thehumanclarity.com" target="_blank" rel="noopener noreferrer">thehumanclarity.com</a>:</strong> Web profesional para psicóloga y coach ejecutiva — servicios, proceso y contacto',
         
         'experience.intern.title': 'Ingeniero de Desarrollo de Software I+D (Prácticas)',
         'experience.intern.company': 'Ericsson Spain SA. | Madrid',
@@ -57,6 +49,7 @@ const translations = {
         'education.beng.degree': 'Grado en Ingeniería de Tecnologías y Servicios de Telecomunicación',
         'education.beng.school': 'Universidad Politécnica de Madrid | España',
         'education.beng.date': 'Septiembre 2015 – Julio 2019',
+        'education.beng.note': 'Graduado en el 10% superior de la promoción.',
         
         'education.tsinghua.degree': 'Estudiante de Investigación Visitante - Ciencias de la Computación',
         'education.tsinghua.school': 'Universidad de Tsinghua | China',
@@ -78,8 +71,8 @@ const translations = {
         'courses.docker.provider': 'Component Soft | Agosto 2024',
         'courses.redis.name': 'Almacenamiento de Datos en Memoria Redis',
         'courses.redis.provider': 'Skillsoft | Mayo 2024',
-        'courses.cloud.name': 'Cloud Native Fundamental',
-        'courses.cloud.provider': 'Ericsson | Septiembre 2023',
+        'courses.cloud.name': 'Cloud Native-Experienced Assessment 2026',
+        'courses.cloud.provider': 'Ericsson | Octubre 2026',
 
         'contact.email': 'Email',
         'contact.github': 'GitHub',
@@ -258,30 +251,25 @@ const translations = {
         
         // Hero Section
         'hero.title': 'Xinxin Liu',
-        'hero.subtitle': 'Software Engineer | Development Team Leader',
+        'hero.subtitle': 'Senior Software Engineer | Team Leader',
         
         // About Section
         'about.title': 'About Me',
-        'about.content': 'Software engineer and Development Team Leader with experience in distributed systems, cloud applications, AI-assisted development, and cross-functional collaboration. Proven ability to learn quickly, solve complex technical challenges, and deliver high-quality software solutions in Agile environments.',
+        'about.content': 'Senior software engineer and Team Leader at Ericsson on LTE/5G packet core (UPF). Lead planning, stakeholder alignment, and unblocking for the team while staying hands-on in C on features, reviews, and mentoring. Focus on delivery predictability and continuous improvement across distributed collaboration between Europe and China.',
         
         // Experience Section
         'experience.title': 'Experience',
-        'experience.teamlead.title': 'Development Team Leader',
-        'experience.teamlead.company': 'Ericsson Spain SA. | Madrid',
-        'experience.teamlead.date': 'May 2026 - Present',
-        'experience.teamlead.task1': 'Lead a cross-functional engineering team developing Ericsson\'s 5G Core product',
-        'experience.teamlead.task2': 'Coordinate stakeholders, delivery priorities, and technical decisions',
-        'experience.teamlead.task3': 'Drive Agile execution, team development, and process improvements',
-        'experience.teamlead.task4': 'Manage risks, resource planning, and delivery commitments',
-
-        'experience.ericsson.title': 'Software Development Engineer',
+        'experience.ericsson.title': 'Senior Software Engineer / Team Leader',
         'experience.ericsson.company': 'Ericsson Spain SA. | Madrid',
         'experience.ericsson.date': 'July 2021 - Present',
-        'experience.ericsson.task1': 'Develop large-scale distributed networking systems using C++, Python, and Linux',
-        'experience.ericsson.task2': 'Design, implement, test, and maintain software features for LTE and 5G Core products',
-        'experience.ericsson.task3': 'Build automation tools and improve CI/CD and testing workflows',
-        'experience.ericsson.task4': 'Refactor legacy code, improve maintainability, and resolve complex production issues',
-        'experience.ericsson.task5': 'Collaborate with distributed teams across Europe and China',
+        'experience.ericsson.note': 'Team Leader since May 2026 (previously Software Development Engineer). LTE EPC and 5G UPF, cloud-native C microservices.',
+        'experience.ericsson.task1': 'Own UPF features end-to-end in C (design, implementation, docs, tests); Shell/Python automation and CI/CD improvements',
+        'experience.ericsson.task2': 'As Team Leader: Gantt planning, stakeholder alignment, and unblocking delivery; prioritize improvements alongside features',
+        'experience.ericsson.task3': 'Code reviews and mentoring; collaborate with distributed teams across Europe and China',
+        'experience.ericsson.task4': 'Improved feature schedule performance from ~21 days late vs commitment to ~2 days early',
+        'experience.ericsson.task5': 'Cut the improvement backlog by ~75% in half a year while keeping feature flow',
+        'experience.ericsson.task6': 'Raised coverage of a submodule from DPI (Deep Packet Inspection) to ≥80%; improved test-framework accuracy by ~40% and stabilized ~20% of flaky tests',
+        'experience.ericsson.task7': 'Contributed ~25% of the 5G PCG L2TP port refactor (compile ~2× vs EPC); removed 1000+ clang-tidy warnings; resolved complex production and customer issues',
         
         'experience.freelance.title': 'Full-stack Developer',
         'experience.freelance.company': 'Self-Employed',
@@ -289,9 +277,6 @@ const translations = {
         'experience.freelance.task1': 'Develop web applications with React, Django and PostgreSQL deployed in Google Cloud',
         'experience.freelance.task2': 'Integrate third-party APIs, payment services and logistics providers',
         'experience.freelance.task3': 'Leverage LLMs, AI agents and MCP-based workflows to accelerate development and automate business processes',
-        'experience.freelance.task4': '<strong><a href="https://xmexpress.es" target="_blank" rel="noopener noreferrer">xmexpress.es</a>:</strong> Business management system for a logistics company — React, Django REST Framework, PostgreSQL, Google Cloud',
-        'experience.freelance.task5': '<strong><a href="https://colegiobase.cn" target="_blank" rel="noopener noreferrer">colegiobase.cn</a>:</strong> Chinese-language marketing website for Base International School (Madrid)',
-        'experience.freelance.task6': '<strong><a href="https://thehumanclarity.com" target="_blank" rel="noopener noreferrer">thehumanclarity.com</a>:</strong> Professional website for an executive psychologist and coach — services, process, and contact',
         
         'experience.intern.title': 'R&D Software Development Engineer Intern',
         'experience.intern.company': 'Ericsson Spain SA. | Madrid',
@@ -308,6 +293,7 @@ const translations = {
         'education.beng.degree': 'BEng in Telecommunication Technologies and Services Engineering',
         'education.beng.school': 'Universidad Politécnica de Madrid | Spain',
         'education.beng.date': 'September 2015 – July 2019',
+        'education.beng.note': 'Graduated in the top 10% of the class.',
         
         'education.tsinghua.degree': 'Visiting Research Student - Computer Science',
         'education.tsinghua.school': 'Tsinghua University | China',
@@ -329,8 +315,8 @@ const translations = {
         'courses.docker.provider': 'Component Soft | August 2024',
         'courses.redis.name': 'Redis In-memory Data Store',
         'courses.redis.provider': 'Skillsoft | May 2024',
-        'courses.cloud.name': 'Cloud Native Fundamental',
-        'courses.cloud.provider': 'Ericsson | September 2023',
+        'courses.cloud.name': 'Cloud Native-Experienced Assessment 2026',
+        'courses.cloud.provider': 'Ericsson | October 2026',
 
         'contact.email': 'Email',
         'contact.github': 'GitHub',
@@ -509,30 +495,25 @@ const translations = {
         
         // Hero Section
         'hero.title': '留鑫鑫',
-        'hero.subtitle': '软件工程师 | 软件开发组长',
+        'hero.subtitle': '高级软件工程师 | Team Leader',
         
         // About Section
         'about.title': '关于我',
-        'about.content': '软件工程师与软件开发组长，具备分布式系统、云应用、AI 辅助开发及跨职能协作经验。擅长快速学习、解决复杂技术问题，并在敏捷环境中交付高质量软件。',
+        'about.content': '爱立信高级软件工程师与 Team Leader，负责 LTE/5G 分组核心网（UPF）。负责计划、干系人对齐与团队 unblock，同时继续用 C 做 feature、评审与辅导。关注交付可预测性与持续改进，并与欧洲及中国分布式团队协作。',
         
         // Experience Section
         'experience.title': '工作经验',
-        'experience.teamlead.title': '软件开发组长',
-        'experience.teamlead.company': '爱立信西班牙 | 马德里',
-        'experience.teamlead.date': '2026年5月 - 至今',
-        'experience.teamlead.task1': '领导跨职能工程团队，开发爱立信 5G Core 产品',
-        'experience.teamlead.task2': '协调利益相关方、交付优先级与技术决策',
-        'experience.teamlead.task3': '推动敏捷落地、团队发展与流程改进',
-        'experience.teamlead.task4': '管理风险、资源规划与交付承诺',
-
-        'experience.ericsson.title': '软件开发工程师',
+        'experience.ericsson.title': '高级软件工程师 / Team Leader',
         'experience.ericsson.company': '爱立信西班牙 | 马德里',
         'experience.ericsson.date': '2021年7月 - 至今',
-        'experience.ericsson.task1': '使用 C++、Python 与 Linux 开发大规模分布式网络系统',
-        'experience.ericsson.task2': '设计、实现、测试并维护 LTE 与 5G Core 产品功能',
-        'experience.ericsson.task3': '构建自动化工具，改进 CI/CD 与测试流程',
-        'experience.ericsson.task4': '重构遗留代码，提升可维护性，并解决复杂生产问题',
-        'experience.ericsson.task5': '与欧洲及中国的分布式团队协作',
+        'experience.ericsson.note': '自 2026年5月起担任 Team Leader（此前为 Software Development Engineer）。LTE EPC 与 5G UPF，云原生 C 微服务。',
+        'experience.ericsson.task1': '端到端负责 UPF feature（设计、实现、文档、测试，C）；Shell/Python 自动化与 CI/CD 改进',
+        'experience.ericsson.task2': '作为 Team Leader：Gantt 计划、干系人对齐与交付 unblock；在 feature 之外推进改进项',
+        'experience.ericsson.task3': 'Code review 与 mentoring；与欧洲及中国分布式团队协作',
+        'experience.ericsson.task4': '将 feature 相对承诺日期的进度从平均晚约 21 天提升到平均提前约 2 天',
+        'experience.ericsson.task5': '半年内将改进 backlog 削减约 75%，同时保持 feature 交付',
+        'experience.ericsson.task6': '将 DPI（深度包检测）下某子模块覆盖率提升至 ≥80%；测试框架准确度提升约 40%，稳定约 20% 的 flaky 测试',
+        'experience.ericsson.task7': '贡献约 25% 的 5G PCG L2TP 移植重构（编译约快 2× vs EPC）；清理 1000+ clang-tidy 告警；解决复杂生产与客户问题',
         
         'experience.freelance.title': '全栈开发工程师',
         'experience.freelance.company': '独立开发',
@@ -540,9 +521,6 @@ const translations = {
         'experience.freelance.task1': '使用 React、Django 与 PostgreSQL 开发 Web 应用，并部署于 Google Cloud',
         'experience.freelance.task2': '集成第三方 API、支付服务与物流服务商',
         'experience.freelance.task3': '运用 LLM、AI Agent 与 MCP 工作流加速开发并自动化业务流程',
-        'experience.freelance.task4': '<strong><a href="https://xmexpress.es" target="_blank" rel="noopener noreferrer">xmexpress.es</a>:</strong> 物流公司业务管理系统 — React、Django REST Framework、PostgreSQL、Google Cloud',
-        'experience.freelance.task5': '<strong><a href="https://colegiobase.cn" target="_blank" rel="noopener noreferrer">colegiobase.cn</a>:</strong> 马德里 Base International School 中文营销官网',
-        'experience.freelance.task6': '<strong><a href="https://thehumanclarity.com" target="_blank" rel="noopener noreferrer">thehumanclarity.com</a>:</strong> 高管心理咨询与教练个人官网 — 服务介绍、流程与联系',
         
         'experience.intern.title': '研发软件开发工程师实习生',
         'experience.intern.company': '爱立信西班牙 | 马德里',
@@ -559,6 +537,7 @@ const translations = {
         'education.beng.degree': '电信技术与服务工程本科',
         'education.beng.school': '马德里理工大学 | 西班牙',
         'education.beng.date': '2015年9月 - 2019年7月',
+        'education.beng.note': '毕业成绩位于年级前 10%。',
         
         'education.tsinghua.degree': '交换生 - 计算机科学',
         'education.tsinghua.school': '清华大学 | 中国',
@@ -580,8 +559,8 @@ const translations = {
         'courses.docker.provider': 'Component Soft | 2024年8月',
         'courses.redis.name': 'Redis内存数据存储',
         'courses.redis.provider': 'Skillsoft | 2024年5月',
-        'courses.cloud.name': 'Cloud Native Fundamental',
-        'courses.cloud.provider': '爱立信 | 2023年9月',
+        'courses.cloud.name': 'Cloud Native-Experienced Assessment 2026',
+        'courses.cloud.provider': '爱立信 | 2026年10月',
 
         'contact.email': '邮箱',
         'contact.github': 'GitHub',

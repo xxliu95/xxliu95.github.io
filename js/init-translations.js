@@ -1,119 +1,108 @@
-// Initialize translations after DOM is fully loaded
-(function() {
+// Wire language switching after the async-loaded header injects #languageSelect
+(function () {
     'use strict';
-    
-    function setupTranslations() {
-        // Check if translations are loaded
-        if (typeof window.translations === 'undefined' || 
-            typeof window.translatePage !== 'function' ||
-            typeof window.initTranslations !== 'function') {
-            return;
-        }
-        
-        // Initialize translations with saved language preference
-        const savedLang = localStorage.getItem('preferredLanguage') || 'es';
-        window.translatePage(savedLang);
-        
-        // Setup language selector
-        const languageSelector = document.getElementById('languageSelect');
-        if (!languageSelector) {
-            return;
-        }
-        
-        // Set the current language in the selector
-        languageSelector.value = savedLang;
-        
-        // Add event listener for language changes
-        languageSelector.addEventListener('change', function() {
-            const selectedLang = this.value;
-            
-            // Save preference
-            localStorage.setItem('preferredLanguage', selectedLang);
-            
-            // Update page
-            window.translatePage(selectedLang);
-            
-            // Show notification
-            showLanguageNotification(selectedLang);
-        });
+
+    var wired = false;
+
+    function currentLang() {
+        return localStorage.getItem('preferredLanguage') || 'es';
     }
-    
+
+    function applyLanguage(lang) {
+        if (typeof window.translatePage !== 'function') {
+            return;
+        }
+        localStorage.setItem('preferredLanguage', lang);
+        window.translatePage(lang);
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+
+        var languageSelector = document.getElementById('languageSelect');
+        if (languageSelector && languageSelector.value !== lang) {
+            languageSelector.value = lang;
+        }
+    }
+
     function showLanguageNotification(lang) {
-        const langNames = {
-            'es': 'Español',
-            'en': 'English',
-            'zh': '中文'
-        };
-        
-        // Remove any existing notification
-        const existing = document.querySelector('.language-notification');
+        var langNames = { es: 'Español', en: 'English', zh: '中文' };
+        var existing = document.querySelector('.language-notification');
         if (existing) {
             existing.remove();
         }
-        
-        // Create notification
-        const notification = document.createElement('div');
+
+        var notification = document.createElement('div');
         notification.className = 'language-notification';
-        notification.textContent = `Language changed to: ${langNames[lang]}`;
-        notification.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(99, 102, 241, 0.95);
-            color: white;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-            z-index: 10000;
-            animation: slideIn 0.3s ease-out;
-        `;
-        
+        notification.textContent = 'Language changed to: ' + (langNames[lang] || lang);
+        notification.style.cssText =
+            'position:fixed;top:20px;right:20px;background:rgba(99,102,241,0.95);color:#fff;' +
+            'padding:1rem 1.5rem;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.3);' +
+            'z-index:10000;animation:slideIn 0.3s ease-out;';
         document.body.appendChild(notification);
-        
-        // Remove after 3 seconds
-        setTimeout(() => {
+
+        setTimeout(function () {
             notification.style.animation = 'slideOut 0.3s ease-out';
-            setTimeout(() => notification.remove(), 300);
+            setTimeout(function () {
+                notification.remove();
+            }, 300);
         }, 3000);
     }
-    
-    // Wait for DOM to be fully loaded
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-            // Wait a bit more for header/footer to load
-            setTimeout(setupTranslations, 200);
-        });
-    } else {
-        // DOM already loaded
-        setTimeout(setupTranslations, 200);
+
+    function syncSelector() {
+        var languageSelector = document.getElementById('languageSelect');
+        if (!languageSelector) {
+            return;
+        }
+        languageSelector.value = currentLang();
     }
-    
-    // Add animation styles if not already present
+
+    function setup() {
+        if (typeof window.translatePage !== 'function') {
+            return;
+        }
+        applyLanguage(currentLang());
+        syncSelector();
+    }
+
+    // Delegation: works even when #languageSelect is injected later via fetch(header.html)
+    if (!wired) {
+        wired = true;
+        document.addEventListener('change', function (e) {
+            var target = e.target;
+            if (!target || target.id !== 'languageSelect') {
+                return;
+            }
+            var selectedLang = target.value;
+            applyLanguage(selectedLang);
+            showLanguageNotification(selectedLang);
+            document.dispatchEvent(
+                new CustomEvent('languageChanged', { detail: { lang: selectedLang } })
+            );
+        });
+    }
+
+    document.addEventListener('headerLoaded', setup);
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setup);
+    } else {
+        setup();
+    }
+
+    // Retry briefly in case header fetch is slow and headerLoaded was missed
+    var tries = 0;
+    var retry = setInterval(function () {
+        tries += 1;
+        if (document.getElementById('languageSelect') || tries > 20) {
+            clearInterval(retry);
+            setup();
+        }
+    }, 100);
+
     if (!document.getElementById('translation-animations')) {
-        const style = document.createElement('style');
+        var style = document.createElement('style');
         style.id = 'translation-animations';
-        style.textContent = `
-            @keyframes slideIn {
-                from {
-                    transform: translateX(100%);
-                    opacity: 0;
-                }
-                to {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
-            }
-            @keyframes slideOut {
-                from {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
-                to {
-                    transform: translateX(100%);
-                    opacity: 0;
-                }
-            }
-        `;
+        style.textContent =
+            '@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}' +
+            '@keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}';
         document.head.appendChild(style);
     }
 })();
